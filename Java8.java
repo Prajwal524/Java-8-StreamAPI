@@ -420,9 +420,48 @@ public class Java8 {
 	    System.out.println("\n"+opt1.isEmpty());
 	    System.out.println("\n"+opt1.orElse("No names available"));  // to handle the null pointer exception , print alternate message 
 	    
+	    System.out.println("\n43. emp data having Max sal from emp elist");
+	    Optional<Emp> max_sal = 
+	    elist.stream()
+	         .collect(Collectors.
+	        		 maxBy(Comparator.
+	        				 comparing(e->e.salary))
+	        		 );
+	    System.out.println(max_sal.get());
+	    System.out.println(max_sal.orElse(null));
 	    
-				
-		        
+	    
+	    System.out.println("\n44. emp data having Min sal from emp elist");
+	    
+	    Optional<Emp>  min_sal =
+	    elist.stream()
+	    		     .collect(Collectors.
+	    		    		 minBy(Comparator.
+	    		    				 comparing(e->e.salary)));
+		System.out.println(min_sal.get());		
+		System.out.println(min_sal.orElse(null));
+		
+		
+		System.out.println("\n45. max sal in each dept");
+		Map<Integer, Optional<Emp>> max_emp_list = 
+		elist.stream()
+		     .collect(Collectors.groupingBy(e->e.dno ,
+		    		            Collectors.maxBy(
+		    		            		Comparator.comparing(e->e.salary))));
+		max_emp_list.forEach((dno, o)->System.out.println(dno+" "+o.orElse(null)));
+		
+		System.out.println("\n46. min sal in each dept");
+		Map<Integer, Optional<Emp>> min_emp_list = 
+				elist.stream()
+				.collect(Collectors.groupingBy(e->e.dno ,
+						Collectors.minBy(
+								Comparator.comparing(e->e.salary))));
+		min_emp_list.forEach((dno, o)->System.out.println(dno+" "+o.orElse(null)));
+		
+		
+		System.out.println("\n47. the number of emps each dept");
+		
+		      
 				
 				
 		
