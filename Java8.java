@@ -132,30 +132,36 @@ public class Java8 {
 		     .filter(n -> n.job.equalsIgnoreCase("salesman"))  // filter salesman record
 		     .forEach(System.out::println);  // Iterate through the list collection
 
+		
 		System.out.println("\n--2. 112 Dno details--");
 		elist.stream()
 		     .filter(e -> e.dno == 112 )
 		     .forEach(System.out::println);
+		
 		
 		System.out.println("\n--3. Not ceo's--");
 		elist.stream()
 		     .filter(e -> !e.job.equalsIgnoreCase("ceo"))
 		     .forEach(System.out::println);
 		
+		
 		System.out.println("\n--4. Sal > 45000--");
 		elist.stream()
 		     .filter(e -> e.salary > 45000)
 		     .forEach(System.out::println);
+		
 		
 		System.out.println("\n--5. Name starts with s--");
 		elist.stream()
 		     .filter(e -> e.fname.toLowerCase().startsWith("s"))
 		     .forEach(System.out::println);
 		
+		
 		System.out.println("\n--.6 Job role name starts with d--");
 		elist.stream()
 		     .filter(e -> e.job.toLowerCase().startsWith("d"))
 		     .forEach(System.out::println);
+		
 		
 		System.out.println("\n--.7 emp working is Salesman or Manager--");
 		elist.stream()
@@ -163,10 +169,12 @@ public class Java8 {
 		    		 || e.job.equalsIgnoreCase("manager"))
 		     .forEach(System.out::println);
 		
+		
 		System.out.println("\n--.8 emp  40000 < sal < 100000 --");
 		elist.stream()
 		     .filter(e -> e.salary > 40000 && e.salary < 100000)
 		     .forEach(System.out::println);
+		
 		
 		System.out.println("\n--9. name ends with I or Y--");
 		elist.stream()
@@ -174,12 +182,14 @@ public class Java8 {
 		    		 || e.lname.toLowerCase().endsWith("y"))
 		     .forEach(System.out::println);
 		
+		
 		System.out.println("\n--.10 emp working is Salesman or Manager in dept 110 or 111--");
 		elist.stream()
 		     .filter(e -> (e.job.equalsIgnoreCase("salesman") 
 		    		 || e.job.equalsIgnoreCase("manager"))
 	                 && (e.dno == 110 || e.dno == 111))
 		     .forEach(System.out::println);
+		
 		
 		System.out.println("\n--11. emp's sal > 35000");
 		Stream<Emp> s1 = elist.stream();
@@ -194,16 +204,19 @@ public class Java8 {
 		elist.stream()
 		     .forEach(e -> System.out.println(f.apply(e)));
 		
+		
 		System.out.println("\n-- Employee Full Name --");
 		Function<Emp, String> f1 =
 				e -> e.fname + " " + e.lname;
 				elist.stream()
 				.forEach(e -> System.out.println(f1.apply(e)));
 				
+				
 		System.out.println("\nEmp names starts with 's' ");		
 		elist.stream()
 		     .filter( e -> e.fname.toLowerCase().startsWith("s"))
 		     .forEach( e -> System.out.println(e.fname));
+		
 		
 		System.out.println("\n12. All first names in uppercase");
 		elist.stream()
@@ -211,11 +224,13 @@ public class Java8 {
 		     .map(e->e.fname.toUpperCase())
 		     .forEach(System.out::println);
 		
+		
 		System.out.println("\n13. Name and sal for sal > 50000");
 		elist.stream()
 		     .filter( e-> e.salary > 50000)
 		     .map( e-> e.fname +" "+e.lname+ " " + e.salary)
 		     .forEach(System.out::println);
+		
 		
 		System.out.println("\n14. name , job , dno , if emp is developer or tester in dept no 113");
 		elist.stream()
@@ -224,20 +239,24 @@ public class Java8 {
 		     .map(e->e.fname + " - " + e.job + " - " + e.dno)
 		     .forEach(System.out::println);
 		
+		
 		System.out.println("\n15. Emp full name using map");
 		elist.stream()
 		     .map(e->e.fname + " " + e.lname)
 		     .forEach(System.out::println);
+		
 		
 		System.out.println("\n16. Emp name in Siddarth Patil => Siddarth.P");
 		elist.stream()
 		     .map( e-> e.fname + "." + e.lname.substring(0,1))  //Prajwal Acharya
 		     .forEach(System.out::println);
 		
+		
 		System.out.println("\n17. Half full name");
 		elist.stream()
 		     .map( e-> e.fname.substring(0, e.fname.length()/2))
 		     .forEach(System.out::println);
+		
 		
 		System.out.println("\n18. fname and lname if exceeds 4 character");
 		elist.stream()
@@ -245,17 +264,20 @@ public class Java8 {
 		     .map( e-> e.fname +" " + e.lname)
 		     .forEach(System.out::println);
 		
+		
 		System.out.println("\n19. job role from empData");
 		elist.stream()
 		     .map(e -> e.job)
 		     .distinct()  
 		     .forEach(System.out::println);
 		
+		
 		System.out.println("\n20. Diff depts in emp Data");
 		elist.stream()
 		     .map(e-> e.dno)
 		     .distinct()
 		     .forEach(System.out::println);
+		
 		
 		System.out.println("\n21. emp fname , lname , sal , if the emp is Salesman or Manager");
 		elist.stream()
@@ -264,10 +286,12 @@ public class Java8 {
 		     .map(e -> e.fname +" "+ e.lname + " " + e.salary+" " +e.job)
 		     .forEach(System.out::println);
 		
+		
 		System.out.println("\n22. first 5 emp data from emp list");
 		elist.stream()
 		     .limit(5)
 		     .forEach(System.out::println);
+		
 		
 		System.out.println("\n23. first 4 emp fname ");
 		elist.stream()
@@ -275,16 +299,19 @@ public class Java8 {
 		     .limit(4)
 		     .forEach(System.out::println);
 		
+		
 		System.out.println("\n24. 4th emp data");
 		elist.stream()
 		     .skip(3)
 		     .limit(1)
 		     .forEach(System.out::println);
 		
+		
 		System.out.println("\n25. display first 10 record");
 		elist.stream()
 		     .limit(10)
 		     .forEach(System.out::println);
+		
 		     
 		System.out.println("\n26. display 7th emp data");
 		elist.stream()
@@ -292,11 +319,13 @@ public class Java8 {
 		     .limit(1)
 		     .forEach(System.out::println);
 		
+		
 		System.out.println("\n27. display 8th , 9th emp data");
 		elist.stream()
 		     .skip(7)
 		     .limit(2)
 		     .forEach(System.out::println);
+		
 		
 		System.out.println("\n28. display first 3 emp data having even emp id ");
 		elist.stream()
@@ -304,16 +333,19 @@ public class Java8 {
 		     .limit(3)
 		     .forEach(System.out::println);
 		
+		
 		System.out.println("\n29. emp records in asc order of sal");
 		elist.stream()
 		     .sorted(Comparator.comparing(e-> e.salary))
 		     .forEach(System.out::println);
+		
 		
 		System.out.println("\n30. emp records in desc order of alphabetical order");
 		elist.stream()
 		.sorted(Comparator.comparing((Emp e)->e.fname).reversed())
 		.map(e1->e1.fname)
 		.forEach(System.out::println);
+		
 		
 		System.out.println("\n31. emp records in desc order of sal");
 		elist.stream()
@@ -322,11 +354,13 @@ public class Java8 {
 		     .distinct()
 		     .forEach(System.out::println);
 		
+		
 		System.out.println("\n32. last 4 record of emp data");
 		elist.stream()
 		     .sorted(Comparator.comparing((Emp e)->e.id).reversed())
 		     .limit(4)
 		     .forEach(System.out::println);
+		
 		
 		System.out.println("\n33. 2nd max sal");
 		elist.stream()
@@ -336,6 +370,7 @@ public class Java8 {
 		     .limit(1)
 		     .forEach(System.out::println);
 		
+		
 		System.out.println("\n34. 3rd min sal");
 		elist.stream()
 		     .sorted(Comparator.comparing((Emp e)-> e.salary))
@@ -344,6 +379,7 @@ public class Java8 {
 		     .skip(2)
 		     .limit(1)
 		     .forEach(System.out::println);
+		
 		
 		System.out.println("\n35. number of salesman in the list");
 		Long salesman_count = 
@@ -359,6 +395,7 @@ public class Java8 {
 		     .filter(e->e.fname.toLowerCase().startsWith("s") || e.fname.toLowerCase().startsWith("k"))
 		     .count();
 		System.out.println(s_k_name);
+		
 		
 		System.out.println("\n37. number of diff job roles ");
 		Long diffDept = 
@@ -376,6 +413,7 @@ public class Java8 {
 				     .distinct()
 				     .count();
 		System.out.println(NoOfcount);
+		
 
 		System.out.println("\n39. all salesman , Result must be in list");
 		List<Emp> emp_List1 = 
@@ -384,6 +422,7 @@ public class Java8 {
 				.collect(Collectors.toList());
        emp_List1.forEach(System.out::println);
 		        
+       
 		System.out.println("\n40. emp fname , lname , sal , deptno ,"
 				+ "if the is working as developer or dispatcher , display data in set");
 		Set<String> emp_Set1 = 
@@ -393,6 +432,7 @@ public class Java8 {
              .collect(Collectors.toSet());
 	    emp_Set1.forEach(System.out::println);
 	    
+	    
 	    System.out.println("\n41. dept no 113 , o/p  in map");
 	    Map<Integer, Emp> map1= 
 	    		elist.stream()
@@ -400,6 +440,7 @@ public class Java8 {
 	    		     .collect(Collectors.toMap(e->e.id, e->e));
        
 	    System.out.println(map1);
+	    
 	    
 	    System.out.println("\n42. all the dept data ");
 	    Map<Integer, Emp> map2= 
@@ -419,6 +460,7 @@ public class Java8 {
 	    System.out.println("\n"+opt1.isPresent());
 	    System.out.println("\n"+opt1.isEmpty());
 	    System.out.println("\n"+opt1.orElse("No names available"));  // to handle the null pointer exception , print alternate message 
+	    
 	    
 	    System.out.println("\n43. emp data having Max sal from emp elist");
 	    Optional<Emp> max_sal = 
@@ -450,6 +492,7 @@ public class Java8 {
 		    		            		Comparator.comparing(e->e.salary))));
 		max_emp_list.forEach((dno, o)->System.out.println(dno+" "+o.orElse(null)));
 		
+		
 		System.out.println("\n46. min sal in each dept");
 		Map<Integer, Optional<Emp>> min_emp_list = 
 				elist.stream()
@@ -459,12 +502,73 @@ public class Java8 {
 		min_emp_list.forEach((dno, o)->System.out.println(dno+" "+o.orElse(null)));
 		
 		
-		System.out.println("\n47. the number of emps each dept");
+		System.out.println("\n47. the number of emps in each dept");
+		Map<Integer, Long> count_dept =
+		        elist.stream()
+		             .collect(Collectors.groupingBy(e -> e.dno,
+		                     Collectors.counting()));
+
+		count_dept.forEach((dno, count) -> System.out.println(dno + " " + count));
 		
-		      
-				
-				
 		
+		System.out.println("\n48. no of emp in each job role");
+		Map<String,Long> emp_job_count = 
+		elist.stream()
+		     .collect(Collectors.groupingBy(e->e.job
+		    		 ,Collectors.counting()));
+		
+		emp_job_count.forEach((ejob,count)->System.out.println(ejob+" "+count));
+		
+		
+		System.out.println("\n49. max sal in each job role");
+		
+		Map<String, Optional<Emp>> sal_count = 
+				elist.stream()
+				     .collect(Collectors.groupingBy(e->e.job
+				    		 ,Collectors.maxBy(Comparator.comparing(e->e.salary))));
+		
+		sal_count.forEach((ejob,o)->System.out.println(ejob+" "+o.orElse(null)));
+		
+		
+		System.out.println("\n50. avg sal in each job role");
+		
+		Map<String, Double> avg_sal = 
+				elist.stream()
+				     .collect(Collectors.groupingBy(e->e.job
+				    		 ,Collectors.averagingDouble(e->e.salary)));
+		avg_sal.forEach((ejob,avgSal)->System.out.println(ejob+" "+avgSal));
+		
+		
+		System.out.println("\n51. total sal in each job role");
+		
+		Map<String, Double> sum_sal = 
+				elist.stream()
+				     .collect(Collectors.groupingBy(e->e.job
+				    		 ,Collectors.summingDouble(e->e.salary)));
+		sum_sal.forEach((ejob,sumSal)->System.out.println(ejob+" "+sumSal));
+		
+				
+		System.out.println("\n52. first emp from each job list");
+		Optional<Emp> first_emp = 
+				elist.stream()
+				.findFirst();
+		System.out.println(first_emp.orElse(null)); 
+		
+		System.out.println("\n53. first emp from each job role");
+		List<Integer> depts = 
+				elist.stream()
+				.map(e->e.dno)
+				.distinct()
+				.collect(Collectors.toList());
+		
+		for(Integer dep : depts) {
+			Optional<Emp> o =  elist.stream().filter(e->e.dno==dep).findFirst();
+			System.out.println(dep+" - "+ o.orElse(null));
+		}
+		
+		
+        System.out.println("\n54. check any emp 114 belong to any dept or not");
+        
 //		System.out.println("--.10 emp working is Salesman or Manager in dept 110 or 111--");
 //		elist.stream()
 //		     .filter(e -> e.salary > 35000)
