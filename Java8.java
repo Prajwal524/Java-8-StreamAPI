@@ -5,6 +5,12 @@ import java.sql.DriverManager;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.text.spi.DateFormatProvider;
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.time.LocalTime;
+import java.time.Period;
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
@@ -17,6 +23,8 @@ import java.util.function.Function;
 import java.util.function.Predicate;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
+
+import com.mysql.cj.protocol.a.LocalDateTimeValueEncoder;
 
 
 class Emp {
@@ -567,7 +575,50 @@ public class Java8 {
 		}
 		
 		
-        System.out.println("\n54. check any emp 114 belong to any dept or not");
+        System.out.println("\n54. check any emp belong to dept 114 or not");
+        Boolean res1 =
+        		elist.stream()
+        		     .anyMatch(e->e.dno == 114);
+        System.out.println(res1);
+        
+        
+        System.out.println("\n54. check any emp belong to dept 115 or not");
+        Boolean res2 =
+        		elist.stream()
+        		.anyMatch(e->e.dno == 115);
+        System.out.println(res2);
+        
+        System.out.println("\nDATE & TIME API\n");
+        
+        LocalDate ld = LocalDate.now();
+        System.out.println("Date is "+ld);
+        System.out.println("Year of date is "+ld.getYear());
+        System.out.println("Month number of date is "+ld.getMonthValue());
+        System.out.println("Month name of date is "+ld.getMonth());
+        System.out.println("Day of date is "+ld.getDayOfMonth());
+        
+        LocalTime lt = LocalTime.now();
+        System.out.println("\nOverall Time is "+lt);
+        System.out.println("Hour of time "+lt.getHour());
+        System.out.println("Minute of time "+lt.getMinute());
+        System.out.println("Seconds of time "+lt.getSecond());
+        
+        LocalDateTime ldt = LocalDateTime.now();
+        System.out.println("\nEntire Date with Time "+ldt);
+        
+        System.out.println("\nTo accept date from user format and convert it into req fromat");
+        String date = "20-10-2026";
+        DateTimeFormatter formated = DateTimeFormatter.ofPattern("dd-MM-yyyy");
+        LocalDate convertedDate = LocalDate.parse(date, formated);
+        System.out.println(convertedDate);
+        
+        System.out.println("\nObtain the difference b/w two days");
+        Period p1 = Period.between(ld, convertedDate);
+        Integer days = p1.getDays();
+        System.out.println(days);
+        
+        
+        
         
 //		System.out.println("--.10 emp working is Salesman or Manager in dept 110 or 111--");
 //		elist.stream()
